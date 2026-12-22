@@ -11,7 +11,7 @@ public final class OverlayRenderer {
 	public static void render(GuiGraphicsExtractor g, DeltaTracker tickCounter) {
 		FrameConfig cfg = FrameConfig.get();
 		Minecraft mc = Minecraft.getInstance();
-		if (!cfg.visible || mc.options.hideGui) {
+		if (!cfg.visible) {
 			return;
 		}
 
