@@ -62,19 +62,6 @@ public final class ThemeRenderer {
 				});
 				ctx.outline(x - 1, y - 1, w + 2, h + 2, 0xFFB04BFF);
 			}
-			case TOTEM -> {
-				ring(ctx, ox, oy, ow, oh, t, (c, i, x0, y0, x1, y1) ->
-						c.fill(x0, y0, x1, y1, i % 2 == 0 ? 0xFFE0A800 : 0xFF1B7A3E));
-				ctx.outline(x - 1, y - 1, w + 2, h + 2, 0xFFFFE082);
-				// Dein Totem sitzt in allen vier Ecken
-				int[] art = TotemArt.pixels();
-				int scale = Math.max(1, (t * 3) / TotemArt.SIZE);
-				int size = TotemArt.SIZE * scale;
-				int[][] corners = {{ox, oy}, {ox + ow, oy}, {ox, oy + oh}, {ox + ow, oy + oh}};
-				for (int[] corner : corners) {
-					TotemArt.draw(ctx, art, Math.max(0, corner[0] - size / 2), Math.max(0, corner[1] - size / 2), scale);
-				}
-			}
 			default -> {
 				ring(ctx, ox, oy, ow, oh, t, (c, i, x0, y0, x1, y1) -> c.fill(x0, y0, x1, y1, 0xFF202020));
 				ctx.outline(x - 1, y - 1, w + 2, h + 2, 0xFF9146FF);

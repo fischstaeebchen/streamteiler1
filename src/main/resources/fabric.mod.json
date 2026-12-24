@@ -3,17 +3,24 @@
 	"id": "streamframe",
 	"version": "${version}",
 	"name": "Stream-Fenster",
-	"description": "Ein Fenster oben links im Spiel mit Rahmen im Weihnachts-, Winter-, Oster-, Halloween- oder Totem-Design und einem Totem-Pixel-Studio.",
-	"authors": ["Du"],
+	"description": "Ein Browser-Fenster (z. B. Twitch) oben links im Spiel, mit Rahmen im Weihnachts-, Winter-, Oster- oder Halloween-Design.",
+	"authors": [
+		"Du"
+	],
 	"license": "CC0-1.0",
 	"environment": "client",
 	"entrypoints": {
-		"client": ["com.example.streamframe.StreamFrameClient"]
+		"client": [
+			"com.example.streamframe.StreamFrameClient"
+		]
 	},
 	"depends": {
 		"fabricloader": ">=0.19.0",
 		"minecraft": "~26.2",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"recommends": {
+		"mcef-modern": "*"
 	}
 }

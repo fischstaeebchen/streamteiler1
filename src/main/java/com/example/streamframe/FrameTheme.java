@@ -5,8 +5,7 @@ public enum FrameTheme {
 	WEIHNACHTEN("Weihnachten", true),
 	SCHNEE("Winter / Schnee", true),
 	OSTERN("Ostern", false),
-	HALLOWEEN("Halloween", false),
-	TOTEM("Totem", false);
+	HALLOWEEN("Halloween", false);
 
 	public final String label;
 	public final boolean snow;

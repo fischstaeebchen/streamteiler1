@@ -11,12 +11,12 @@ public final class MenuStyle {
 	public static final Identifier FONT_ID = Identifier.fromNamespaceAndPath(StreamFrameClient.MOD_ID, "xmas");
 
 	public static final int PANEL_W = 270;
-	public static final int PANEL_H = 220;
+	public static final int PANEL_H = 204;
 	public static final int PANEL_TOP = 4;
 	/** Abstand vom Panel-Rand bis zum Inhalt (Zuckerstangen-Rand + Goldlinie). */
 	public static final int INNER = 10;
 	public static final int TAB_Y = 32;
-	public static final int CONTENT_Y = 56;
+	public static final int CONTENT_Y = 34;
 
 	private MenuStyle() {}
 

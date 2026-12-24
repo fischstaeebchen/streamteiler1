@@ -19,13 +19,6 @@ public class SettingsScreen extends XmasScreen {
 		int cw = MenuStyle.innerWidth();
 		int half = (cw - 4) / 2;
 
-		// Reiter
-		addBtn(cx, MenuStyle.TAB_Y, half, "Fenster", () -> {}).selected = true;
-		addBtn(cx + half + 4, MenuStyle.TAB_Y, half, "Totem-Studio", () -> {
-			cfg.save();
-			minecraft.gui.setScreen(new PixelEditorScreen(parent));
-		});
-
 		int y = MenuStyle.CONTENT_Y;
 
 		urlField = addField(new EditBox(font, cx, y, cw, ROW_H, Component.literal("Adresse")));
@@ -63,14 +56,23 @@ public class SettingsScreen extends XmasScreen {
 		};
 		y += ROW_STEP;
 
-		Btn visibleBtn = addBtn(cx, y, cw, visibleLabel(), null);
+		Btn visibleBtn = addBtn(cx, y, half, visibleLabel(), null);
 		visibleBtn.action = () -> {
 			cfg.visible = !cfg.visible;
 			visibleBtn.label = visibleLabel();
 		};
+		addBtn(cx + half + 4, y, half, "Bedienen (F10)", () -> {
+			cfg.save();
+			minecraft.gui.setScreen(new BrowserScreen());
+		});
 		y += ROW_STEP;
 
-		addBtn(cx, y, cw, "Fertig", this::onClose);
+		Btn flipBtn = addBtn(cx, y, half, flipLabel(), null);
+		flipBtn.action = () -> {
+			cfg.flipBrowser = !cfg.flipBrowser;
+			flipBtn.label = flipLabel();
+		};
+		addBtn(cx + half + 4, y, half, "Fertig", this::onClose);
 	}
 
 	private void setUrl(String url) {
@@ -103,6 +105,10 @@ public class SettingsScreen extends XmasScreen {
 
 	private String animLabel() {
 		return "Animation: " + (cfg.animations ? "an" : "aus");
+	}
+
+	private String flipLabel() {
+		return "Bild kippen: " + (cfg.flipBrowser ? "an" : "aus");
 	}
 
 	private String visibleLabel() {

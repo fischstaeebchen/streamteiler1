@@ -23,8 +23,8 @@ public class FrameConfig {
 	public boolean autoTheme = true;
 	public String theme = FrameTheme.STANDARD.name();
 	public boolean animations = true;
-	/** Selbst gemaltes Totem: 16x16 Farben (ARGB), 0 = durchsichtig. null = Vorlage. */
-	public int[] totem = null;
+	/** Falls das Browserbild auf dem Kopf steht, im Menü umschalten. */
+	public boolean flipBrowser = false;
 
 	public static FrameConfig get() {
 		if (instance == null) {
@@ -68,9 +68,6 @@ public class FrameConfig {
 		}
 		if (!url.contains("://")) {
 			url = "https://" + url;
-		}
-		if (totem != null && totem.length != TotemArt.SIZE * TotemArt.SIZE) {
-			totem = null;
 		}
 	}
 
